@@ -1,7 +1,8 @@
 import "./App.css";
+import CardList from "./components/CardList";
 
 function App() {
-  return;
+  return <CardList></CardList>;
 }
 
 export default App;
