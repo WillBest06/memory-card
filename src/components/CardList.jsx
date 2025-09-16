@@ -1,21 +1,22 @@
 import { useEffect, useState } from "react";
 import Card from "./card";
+import "../styles/CardList.css";
 
 function CardList() {
   const [cardInfo, setCardInfo] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-  console.log("Immediate cardInfo value: ", cardInfo);
+  const offset = Math.floor(499 * Math.random());
 
   useEffect(() => {
     const fetchGIFs = async () => {
       try {
         const myKey = "DvoJW7BOl4TTSxrKIHYgMK9fM6xe4hp4";
-        const limit = 2;
-        const searchTerm = "silly+cats";
+        const limit = 5;
+        const searchTerm = "cats";
 
         const response = await fetch(
-          `http://api.giphy.com/v1/gifs/search?q=${searchTerm}&api_key=${myKey}&limit=${limit}`,
+          `http://api.giphy.com/v1/gifs/search?q=${searchTerm}&api_key=${myKey}&limit=${limit}&offset=${offset}`,
           { mode: "cors" }
         );
 

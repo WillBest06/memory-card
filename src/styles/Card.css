@@ -1,0 +1,16 @@
+.card {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 1rem;
+}
+
+.card img {
+  object-fit: cover;
+  max-width: 100%;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.card h2 {
+  color: black;
+}

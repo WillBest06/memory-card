@@ -1,6 +1,6 @@
-function Card({ gif }) {
-  console.log("Gif value: ", gif);
+import "../styles/Card.css";
 
+function Card({ gif }) {
   return (
     <div className="card">
       <img src={gif.images.original.url} alt={gif.alt_text} />
