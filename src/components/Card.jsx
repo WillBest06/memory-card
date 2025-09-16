@@ -1,8 +1,10 @@
-function Card(image) {
+function Card({ gif }) {
+  console.log("Gif value: ", gif);
+
   return (
     <div className="card">
-      <img src={image.url} alt={image.alt} />
-      <h2>Mystery cat</h2>
+      <img src={gif.images.original.url} alt={gif.alt_text} />
+      <h2>{gif.title}</h2>
     </div>
   );
 }

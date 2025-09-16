@@ -1,31 +1,53 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Card from "./card";
 
 function CardList() {
-  const cardInfo = [];
+  const [cardInfo, setCardInfo] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+  console.log("Immediate cardInfo value: ", cardInfo);
 
   useEffect(() => {
-    const fetchCatGIFs = async () => {
-      const myKey = "DvoJW7BOl4TTSxrKIHYgMK9fM6xe4hp4";
-      const limit = 1;
-      const searchTerm = "silly+cats";
+    const fetchGIFs = async () => {
+      try {
+        const myKey = "DvoJW7BOl4TTSxrKIHYgMK9fM6xe4hp4";
+        const limit = 2;
+        const searchTerm = "silly+cats";
 
-      const response = await fetch(
-        `http://api.giphy.com/v1/gifs/search?q=${searchTerm}&api_key=${myKey}&limit=${limit}`,
-        { mode: "cors" }
-      );
+        const response = await fetch(
+          `http://api.giphy.com/v1/gifs/search?q=${searchTerm}&api_key=${myKey}&limit=${limit}`,
+          { mode: "cors" }
+        );
 
-      const data = await response.json();
-      console.log(data);
+        const responseJSON = await response.json();
+        const data = responseJSON.data;
+        setCardInfo(data);
+      } catch (error) {
+        setError(error);
+      } finally {
+        setIsLoading(false);
+      }
     };
 
-    fetchCatGIFs();
+    fetchGIFs();
   }, []);
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return <div>An error occurred: {error.message}</div>;
+  }
+
+  if (cardInfo.length === 0) {
+    return <div>No GIFs found.</div>;
+  }
 
   return (
     <div className="card-list">
-      {cardInfo.map((image) => (
-        <Card image={image}></Card>
+      {cardInfo.map((gif) => (
+        <Card key={gif.id} gif={gif}></Card>
       ))}
     </div>
   );
