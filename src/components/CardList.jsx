@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Card from "./card";
 import "../styles/CardList.css";
 
-function CardList() {
+function CardList({ handleCardClick }) {
   const [cardInfo, setCardInfo] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -48,7 +48,7 @@ function CardList() {
   return (
     <div className="card-list">
       {cardInfo.map((gif) => (
-        <Card key={gif.id} gif={gif}></Card>
+        <Card key={gif.id} gif={gif} handleCardClick={handleCardClick}></Card>
       ))}
     </div>
   );
