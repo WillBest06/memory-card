@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap");
+
 #root {
   width: 100%;
   min-height: 100dvh;
@@ -9,6 +11,32 @@
 }
 
 * {
+  font-family: "Patrick Hand";
   box-sizing: border-box;
   margin: 0;
+}
+
+.win-screen {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  gap: 1rem;
+}
+
+.win-screen > h2 {
+  color: black;
+}
+
+.win-screen button {
+  background-color: green;
+  font-size: 1.5rem;
+}
+
+@media (max-width: 480px) {
+  #root {
+    padding: 1rem;
+  }
 }
